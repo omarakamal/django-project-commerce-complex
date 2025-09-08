@@ -82,7 +82,7 @@ DATABASES = {
         'NAME': os.getenv('DB_NAME'),  # Name of your PostgreSQL database
         'USER': os.getenv('DB_USERNAME'),
         'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': 'localhost',  
+        'HOST': os.getenv('DB_HOST'),  
         'PORT': '5432',
     }
 }
