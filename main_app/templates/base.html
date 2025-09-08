@@ -1,0 +1,41 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'base.css'%}">
+    {% block head %}
+    {% endblock head %}
+</head>
+<body>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="msg {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <nav>
+        {% if user.is_authenticated %}
+            <form action="/logout">
+                <button>Logout</button>
+            </form>
+            <a href="{% url 'product-create'%}">Create Product</a>
+            <a href="{% url 'category-create'%}">Create Category</a>
+
+            <a href="{% url 'product-list'%}">Products</a>
+
+
+        {% endif %}
+        {% if user.is_anonymous%}
+        <a href="/auth/login">Login</a>
+        <a href="/auth/signup">Signup</a>
+        {% endif %}
+    </nav>
+
+    {% block content %}
+    {% endblock content %}
+</body>
+</html>
